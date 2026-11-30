@@ -21,7 +21,8 @@ for attempt in range(40):
         health = json.loads(get("/api/health"))
         if health["status"] == "ok":
             break
-    except HTTPError, URLError, TimeoutError:
+    # The container resets connections while it is still starting.
+    except HTTPError, URLError, TimeoutError, ConnectionError:
         time.sleep(0.25)
 else:
     raise RuntimeError("API não ficou pronta.")
