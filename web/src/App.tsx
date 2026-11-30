@@ -1,5 +1,16 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
+import {
+  ArrowDownLeft,
+  Boxes,
+  ArrowLeftRight,
+  ArrowUpRight,
+  BookOpen,
+  ChevronRight,
+  Download,
+  LayoutList,
+  RefreshCw,
+} from 'lucide-react'
 import { api, dateTime, money } from './api'
 
 type Product = {
@@ -174,23 +185,25 @@ export default function App() {
     <div className="workspace stock-theme">
       <aside className="sidebar">
         <a className="brand" href="/" aria-label="StockFlow início">
-          <span className="brand-icon">▦</span>
+          <span className="brand-icon">
+            <Boxes size={20} strokeWidth={1.75} aria-hidden="true" />
+          </span>
           <span>
             StockFlow<small>CONTROLE DE ESTOQUE</small>
           </span>
         </a>
         <div className="nav-label">WORKSPACE</div>
         <div className="nav-item active">
-          <span>▤</span> Inventário
+          <LayoutList size={16} strokeWidth={1.75} aria-hidden="true" /> Inventário
         </div>
         <a className="nav-item" href="#history">
-          <span>↔</span> Movimentações
+          <ArrowLeftRight size={16} strokeWidth={1.75} aria-hidden="true" /> Movimentações
         </a>
         <a className="nav-item" href="/api/export/products.csv">
-          <span>↓</span> Exportar inventário
+          <Download size={16} strokeWidth={1.75} aria-hidden="true" /> Exportar inventário
         </a>
         <a className="nav-item" href="/docs" target="_blank" rel="noreferrer">
-          <span>⌘</span> Documentação da API
+          <BookOpen size={16} strokeWidth={1.75} aria-hidden="true" /> Documentação da API
         </a>
         <div className="sidebar-foot">
           <span className="avatar">JS</span>
@@ -253,6 +266,7 @@ export default function App() {
             <Metric
               label="PRECISAM DE REPOSIÇÃO"
               value={metrics?.low_stock ?? '—'}
+              // EXCEPTION to noise-scan/caption-of-what-follows: it defines the metric's threshold, not the UI.
               hint="Saldo no ponto de reposição ou abaixo"
               warning
             />
@@ -339,7 +353,7 @@ export default function App() {
                   <span>{total} produto(s) no filtro</span>
                 </div>
                 <button className="ghost" onClick={reload}>
-                  ↻ Atualizar
+                  <RefreshCw size={16} strokeWidth={1.75} aria-hidden="true" /> Atualizar
                 </button>
               </div>
               <div className="filters">
@@ -459,14 +473,17 @@ export default function App() {
             <section className="panel detail" aria-label="Registrar movimentação">
               {!selected ? (
                 <div className="detail-placeholder">
-                  <span className="placeholder-icon">↔</span>
+                  <span className="placeholder-icon">
+                    <ArrowLeftRight size={22} strokeWidth={1.75} aria-hidden="true" />
+                  </span>
                   <h2>Um histórico confiável começa aqui.</h2>
                   <p>
                     Selecione um produto para registrar uma entrada ou saída. O saldo e o histórico
                     são atualizados juntos.
                   </p>
                   <div className="workflow-mini">
-                    Entrada <span>→</span> Saldo <span>→</span> Saída
+                    Entrada <ChevronRight size={16} strokeWidth={1.75} aria-hidden="true" /> Saldo{' '}
+                    <ChevronRight size={16} strokeWidth={1.75} aria-hidden="true" /> Saída
                   </div>
                 </div>
               ) : (
@@ -486,14 +503,14 @@ export default function App() {
                         className={kind === 'in' ? 'active' : ''}
                         onClick={() => setKind('in')}
                       >
-                        ↙ Entrada
+                        <ArrowDownLeft size={16} strokeWidth={1.75} aria-hidden="true" /> Entrada
                       </button>
                       <button
                         type="button"
                         className={kind === 'out' ? 'active' : ''}
                         onClick={() => setKind('out')}
                       >
-                        ↗ Saída
+                        <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" /> Saída
                       </button>
                     </div>
                     <label>
@@ -540,7 +557,7 @@ export default function App() {
                 <span>Registro permanente de entradas e saídas · últimos 20 registros</span>
               </div>
               <a className="secondary compact" href="/api/export/movements.csv">
-                ↓ Exportar CSV
+                <Download size={16} strokeWidth={1.75} aria-hidden="true" /> Exportar CSV
               </a>
             </div>
             <div className="table-scroll">
@@ -560,7 +577,15 @@ export default function App() {
                     <tr key={m.id}>
                       <td>
                         <span className={`badge ${m.kind === 'in' ? 'healthy' : 'normal'}`}>
-                          {m.kind === 'in' ? '↙ Entrada' : '↗ Saída'}
+                          {m.kind === 'in' ? (
+                            <>
+                              <ArrowDownLeft size={13} aria-hidden="true" /> Entrada
+                            </>
+                          ) : (
+                            <>
+                              <ArrowUpRight size={13} aria-hidden="true" /> Saída
+                            </>
+                          )}
                         </span>
                       </td>
                       <td>
