@@ -13,7 +13,7 @@ test('cadastra, movimenta e bloqueia saída acima do saldo pela interface', asyn
   await page.getByLabel('Motivo do movimento', { exact: true }).fill('Recebimento de teste')
   await page.getByRole('button', { name: 'Confirmar movimento', exact: true }).click()
   await expect(page.getByRole('status')).toContainText('Entrada registrada')
-  await page.getByRole('button', { name: '↗ Saída', exact: true }).click()
+  await page.getByRole('button', { name: 'Saída', exact: true }).click()
   await page.getByLabel('Quantidade', { exact: true }).fill('11')
   await page.getByLabel('Motivo do movimento', { exact: true }).fill('Solicitação interna de teste')
   await page.getByRole('button', { name: 'Confirmar movimento', exact: true }).click()
